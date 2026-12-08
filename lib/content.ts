@@ -27,14 +27,10 @@ export const site = {
   resume: "/Samprat_Sakhare_Resume.pdf",
   // Small personal touch shown in the hero. Edit freely.
   currently: "Shipping pipelines, tuning dashboards & watching F1 qualifying",
-  // Canonical site address (used for SEO / link previews). On Vercel builds it becomes the project's
-  // production domain automatically; elsewhere it's the GitHub Pages address. Set NEXT_PUBLIC_SITE_URL
-  // to override (e.g. a custom domain).
-  url:
-    process.env.NEXT_PUBLIC_SITE_URL ||
-    (process.env.VERCEL_PROJECT_PRODUCTION_URL
-      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-      : "https://sampratsakhare.github.io/portfolio"),
+  // Canonical site address (used for SEO / link previews) on every host, including the GitHub Pages
+  // mirror. samprat.io redirects to www, so the www address avoids a redirect. Set NEXT_PUBLIC_SITE_URL
+  // to override.
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.samprat.io",
 };
 
 export const nav = [

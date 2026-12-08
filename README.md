@@ -1,5 +1,7 @@
 # Samprat Sakhare — Portfolio
 
+**Live site: [samprat.io](https://samprat.io)**
+
 Single-page portfolio built with **Next.js (App Router) + Tailwind CSS v4 + Framer Motion + GSAP (ScrollTrigger) + Lenis**, exported as a static site.
 
 ## Run locally
@@ -32,20 +34,21 @@ Search the code for `PLACEHOLDER` / `placeholder: true`. They render with a dash
 | `lib/content.ts` → F1 project `links` | Deployed Streamlit demo URL (then remove `placeholder: true`) |
 | `lib/content.ts` → `faq[0]` | Your US work-authorization status |
 | `lib/content.ts` → `faq[1]` | Confirm start date / availability |
-| `lib/content.ts` → `site.url` | Your final domain (used for SEO metadata) |
 | `lib/content.ts` → F1 and Retail `image` | Real screenshots (currently illustrated placeholders; Crop Expert already has one) |
 
 ## Deploy
 
-The site deploys to two places automatically on every push to `main`:
+The site deploys automatically on every push to `main`:
 
 | Host | URL |
 | --- | --- |
-| Vercel | https://portfolio-ruddy-beta-73xz3hg8vq.vercel.app |
-| GitHub Pages | https://sampratsakhare.github.io/portfolio/ |
+| Vercel (production) | https://samprat.io (redirects to https://www.samprat.io) |
+| GitHub Pages (mirror) | https://sampratsakhare.github.io/portfolio/ |
 
-**Vercel:** the project `portfolio` is connected to this repo. Pushes to `main` deploy to production, and other
-branches get preview URLs. Add a nicer domain under the project's Settings → Domains.
+**Vercel:** the project `portfolio` is connected to this repo and serves the custom domain `samprat.io`
+(DNS on Vercel nameservers). Pushes to `main` deploy to production, and other branches get preview URLs.
+The canonical URL used for SEO and link previews is `site.url` in `lib/content.ts` (`https://www.samprat.io`);
+set `NEXT_PUBLIC_SITE_URL` to override it.
 
 **GitHub Pages:** push to `main`, then go to repo Settings → Pages → Source: **GitHub Actions**.
 The workflow in `.github/workflows/deploy.yml` sets the base path automatically, so it works for both
