@@ -36,7 +36,15 @@ Search the code for `PLACEHOLDER` / `placeholder: true`. They render with a dash
 
 ## Deploy
 
-**Vercel:** import the repo. No settings needed.
+The site deploys to two places automatically on every push to `main`:
+
+| Host | URL |
+| --- | --- |
+| Vercel | https://portfolio-ruddy-beta-73xz3hg8vq.vercel.app |
+| GitHub Pages | https://sampratsakhare.github.io/portfolio/ |
+
+**Vercel:** the project `portfolio` is connected to this repo. Pushes to `main` deploy to production, and other
+branches get preview URLs. Add a nicer domain under the project's Settings → Domains.
 
 **GitHub Pages:** push to `main`, then go to repo Settings → Pages → Source: **GitHub Actions**.
 The workflow in `.github/workflows/deploy.yml` sets the base path automatically, so it works for both
