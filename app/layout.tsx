@@ -26,6 +26,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: `${site.name} | ${site.title}`,
   description,
+  // Every copy of the site (Vercel, GitHub Pages) names samprat.io as the original.
+  alternates: { canonical: "/" },
   authors: [{ name: site.name }],
   keywords: [
     "Data Engineer",
@@ -42,6 +44,8 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${site.name} | ${site.title}`,
     description,
+    url: "/",
+    siteName: site.name,
     type: "website",
   },
   twitter: { card: "summary", title: `${site.name} | ${site.title}`, description },
