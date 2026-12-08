@@ -20,7 +20,8 @@ The résumé PDF is `public/Samprat_Sakhare_Resume.pdf` (replace the file and ke
 Append an object to `projects` in `lib/content.ts` (copy an existing one). Fill in `type`, `subtitle`, `blurb`,
 `heroMetric` and `cardTags` for the card, and `summary`, `highlights`, `metrics`, `tags` and `links` for the
 "Read case study" panel. The new card automatically joins the sticky stack, and its numbering and dark/cream
-color update on their own. For a real screenshot, drop it in `public/projects/` and set `image: "/projects/name.png"`.
+color update on their own. For a real screenshot, drop it in `public/projects/` and set `image: "/projects/name.png"`
+(add `imageFocus: "85% center"` to choose which part stays visible when the card crops it).
 
 ### Placeholders still to fill
 
@@ -32,7 +33,7 @@ Search the code for `PLACEHOLDER` / `placeholder: true`. They render with a dash
 | `lib/content.ts` → `faq[0]` | Your US work-authorization status |
 | `lib/content.ts` → `faq[1]` | Confirm start date / availability |
 | `lib/content.ts` → `site.url` | Your final domain (used for SEO metadata) |
-| `lib/content.ts` → each project's `image` | Real screenshots (currently illustrated placeholders) |
+| `lib/content.ts` → F1 and Retail `image` | Real screenshots (currently illustrated placeholders; Crop Expert already has one) |
 
 ## Deploy
 

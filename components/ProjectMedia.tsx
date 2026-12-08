@@ -11,6 +11,7 @@ export default function ProjectMedia({ project }: { project: Project }) {
         src={asset(project.image)}
         alt={`${project.title} screenshot`}
         loading="lazy"
+        style={project.imageFocus ? { objectPosition: project.imageFocus } : undefined}
         className="absolute inset-0 h-full w-full object-cover"
       />
     );

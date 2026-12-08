@@ -123,6 +123,8 @@ export type Project = {
   links: { label: string; href: string; placeholder?: boolean }[];
   /** Screenshot in /public (e.g. "/projects/f1.png"). If omitted, `visual` art is shown. */
   image?: string;
+  /** CSS object-position for the screenshot when the card crops it, e.g. "right center". */
+  imageFocus?: string;
   visual?: "f1" | "retail";
 };
 
@@ -200,6 +202,38 @@ export const projects: Project[] = [
       },
     ],
     visual: "retail",
+  },
+  {
+    slug: "crop-expert",
+    title: "Crop Expert",
+    type: "Full-stack ML",
+    subtitle: "Plant leaf disease detector · Keras CNN + FastAPI + React",
+    blurb:
+      "Upload a photo of a potato leaf and get a diagnosis in under a second: a CNN trained on 9,612 PlantVillage images, served by a FastAPI backend to a Vite + React app.",
+    heroMetric: { value: "94.9%", label: "test accuracy on a held-out 10% split" },
+    cardTags: ["TensorFlow", "Keras", "FastAPI", "React", "TypeScript"],
+    category: "Machine Learning · Computer Vision",
+    summary:
+      "A full-stack plant leaf disease detector. A 6-block convolutional network classifies leaf photos, a FastAPI service runs inference, and a Vite + React frontend handles upload, sample leaves, and a plain-language diagnosis with a confidence score.",
+    highlights: [
+      "Trained a 6-block Keras CNN (184K parameters) on 9,612 PlantVillage images across 8 pepper, potato, and tomato classes, with an 80/10/10 train/validation/test split.",
+      "Resizing, rescaling, and flip/rotation augmentation are built into the model as layers, so training and inference apply the same preprocessing.",
+      "FastAPI service with a POST /predict endpoint and environment-driven CORS. It is deployed on Render, and a scheduled GitHub Action keeps it warm.",
+      "Vite + React + TypeScript frontend with drag-and-drop upload, a sample-leaf gallery, a confidence meter, and next steps for each disease.",
+      "Documented limitations in the README: a single test split rather than cross-validation, and unused output units in the model that the API removes before choosing a class.",
+    ],
+    metrics: [
+      { value: "94.9%", label: "Test accuracy" },
+      { value: "9,612", label: "Training images" },
+      { value: "<1s", label: "Per diagnosis" },
+    ],
+    tags: ["Python", "TensorFlow", "Keras", "FastAPI", "React", "TypeScript", "Vite", "Render", "GitHub Actions"],
+    links: [
+      { label: "GitHub", href: "https://github.com/sampratsakhare/Crop-Expert" },
+      { label: "Live demo", href: "https://crop-expert.vercel.app" },
+    ],
+    image: "/projects/crop-expert.webp",
+    imageFocus: "85% center",
   },
 ];
 
@@ -288,6 +322,8 @@ export const tools = [
     group: "ML & Engineering",
     items: [
       "LightGBM",
+      "TensorFlow · Keras",
+      "FastAPI",
       "Feature Engineering",
       "Model Evaluation",
       "Docker",
