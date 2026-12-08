@@ -203,14 +203,14 @@ export const projects: Project[] = [
     slug: "crop-expert",
     title: "Crop Expert",
     type: "Full-stack ML",
-    subtitle: "Plant leaf disease detector · Keras CNN + FastAPI + React",
+    subtitle: "Plant leaf disease detector · with Monish Patalay",
     blurb:
       "Upload a photo of a potato leaf and get a diagnosis in under a second: a CNN trained on 9,612 PlantVillage images, served by a FastAPI backend to a Vite + React app.",
     heroMetric: { value: "94.9%", label: "test accuracy on a held-out 10% split" },
     cardTags: ["TensorFlow", "Keras", "FastAPI", "React", "TypeScript"],
     category: "Machine Learning · Computer Vision",
     summary:
-      "A full-stack plant leaf disease detector. A 6-block convolutional network classifies leaf photos, a FastAPI service runs inference, and a Vite + React frontend handles upload, sample leaves, and a plain-language diagnosis with a confidence score.",
+      "A full-stack plant leaf disease detector, built with Monish Patalay. A 6-block convolutional network classifies leaf photos, a FastAPI service runs inference, and a Vite + React frontend handles upload, sample leaves, and a plain-language diagnosis with a confidence score.",
     highlights: [
       "Trained a 6-block Keras CNN (184K parameters) on 9,612 PlantVillage images across 8 pepper, potato, and tomato classes, with an 80/10/10 train/validation/test split.",
       "Resizing, rescaling, and flip/rotation augmentation are built into the model as layers, so training and inference apply the same preprocessing.",
@@ -226,10 +226,57 @@ export const projects: Project[] = [
     tags: ["Python", "TensorFlow", "Keras", "FastAPI", "React", "TypeScript", "Vite", "Render", "GitHub Actions"],
     links: [
       { label: "GitHub", href: "https://github.com/sampratsakhare/Crop-Expert" },
-      { label: "Live demo", href: "https://crop-expert.vercel.app" },
+      { label: "Live demo", href: "https://crop-expert.samprat.io" },
     ],
     image: "/projects/crop-expert.webp",
     imageFocus: "85% center",
+  },
+  {
+    slug: "cook-meal-planner",
+    title: "Cook: AI Meal Planner",
+    type: "Full-stack AI",
+    subtitle: "Weekly meal planner · with Monish Patalay",
+    blurb:
+      "A full-stack weekly meal planner: recipe search across two providers, daily nutrition totals, and Milo, an AI assistant that drafts a seven-day plan you approve slot by slot.",
+    heroMetric: { value: "28", label: "REST endpoints behind JWT auth" },
+    cardTags: ["React", "Express", "MongoDB", "Llama 3.3 70B", "Vercel"],
+    category: "Full-stack · AI · APIs",
+    summary:
+      "A full-stack meal-planning platform, built with Monish Patalay. A React client talks to a protected Express API backed by MongoDB Atlas. Recipe data comes from Spoonacular and TheMealDB, and Meta Llama 3.3 70B (via OpenRouter) generates meal plans and nutrition estimates.",
+    highlights: [
+      "Recipe search queries Spoonacular and TheMealDB concurrently, normalizes both into one recipe format, and deduplicates the results; if one provider fails, the other's results still come back.",
+      "Nutrition estimates are generated in batches by the LLM, validated against a strict JSON schema, and cached in MongoDB, so a meal is estimated once and reused.",
+      "Milo, the AI planner, returns a schema-validated seven-day draft that is stored separately and only written to the meal plan after the user approves each slot.",
+      "Security: bcrypt password hashing, JWTs with issuer and audience, ownership checks on every protected route, rate limits on auth and AI endpoints, and Helmet headers.",
+      "The same Express app runs locally and as a Vercel Function, reusing the MongoDB connection across warm requests. GitHub Actions lints, type-checks, and builds every pull request.",
+    ],
+    metrics: [
+      { value: "28", label: "REST API endpoints" },
+      { value: "4", label: "MongoDB collections" },
+      { value: "2", label: "Recipe providers merged" },
+    ],
+    tags: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Mongoose",
+      "JWT",
+      "OpenRouter",
+      "Llama 3.3 70B",
+      "Zod",
+      "Vercel",
+      "GitHub Actions",
+    ],
+    links: [
+      { label: "GitHub", href: "https://github.com/sampratsakhare/Meal-Planner-AI-App" },
+      { label: "Live demo", href: "https://cook.samprat.io" },
+    ],
+    image: "/projects/cook-meal-planner.webp",
+    imageFocus: "left center",
   },
 ];
 
