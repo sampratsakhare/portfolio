@@ -27,7 +27,14 @@ export const site = {
   resume: "/Samprat_Sakhare_Resume.pdf",
   // Small personal touch shown in the hero. Edit freely.
   currently: "Shipping pipelines, tuning dashboards & watching F1 qualifying",
-  url: "https://sampratsakhare.github.io/portfolio", // GitHub Pages address; update if you add a custom domain
+  // Canonical site address (used for SEO / link previews). On Vercel builds it becomes the project's
+  // production domain automatically; elsewhere it's the GitHub Pages address. Set NEXT_PUBLIC_SITE_URL
+  // to override (e.g. a custom domain).
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "https://sampratsakhare.github.io/portfolio"),
 };
 
 export const nav = [
@@ -196,7 +203,7 @@ export const projects: Project[] = [
   },
 ];
 
-export const process = [
+export const processSteps = [
   {
     title: "Ingest",
     body: "Pull from APIs, files, and event streams into cloud storage with explicit schemas and idempotent loads, so a retry is never a duplicate.",

@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { process } from "@/lib/content";
+import { processSteps } from "@/lib/content";
 import SectionHeading from "./SectionHeading";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -83,14 +83,14 @@ export default function Process({ index, total }: { index: number; total: number
             <div className="process-progress h-full w-full origin-top bg-accent md:origin-left" />
           </div>
           <ol className="relative grid gap-12 pl-10 md:grid-cols-4 md:gap-8 md:pl-0 md:pt-14">
-            {process.map((step, i) => (
+            {processSteps.map((step, i) => (
               <li key={step.title} className="process-step relative">
                 <span
                   aria-hidden
                   className="process-dot absolute -left-10 top-1 grid h-[23px] w-[23px] place-items-center rounded-full border-4 border-bg bg-accent md:-top-14 md:left-0"
                 />
                 <span className="font-mono text-xs text-accent">
-                  Step {String(i + 1).padStart(2, "0")} / {String(process.length).padStart(2, "0")}
+                  Step {String(i + 1).padStart(2, "0")} / {String(processSteps.length).padStart(2, "0")}
                 </span>
                 <h3 className="mt-3 font-display text-4xl font-semibold tracking-tight">{step.title}</h3>
                 <p className="mt-4 leading-relaxed text-muted">{step.body}</p>
