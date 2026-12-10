@@ -1,9 +1,1 @@
-{
-  "rewrites": [
-    {
-      "source": "/",
-      "has": [{ "type": "host", "value": "resume.samprat.io" }],
-      "destination": "/Samprat_Sakhare_Resume.pdf"
-    }
-  ]
-}
+{"redirects": [{"source": "/", "has": [{"type": "host", "value": "resume.samprat.io"}], "destination": "/Samprat_Sakhare_Resume.pdf", "permanent": false}]}
