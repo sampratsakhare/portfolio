@@ -5,6 +5,7 @@ import { site } from "@/lib/content";
 import SmoothScroll from "@/components/SmoothScroll";
 import Cursor from "@/components/Cursor";
 import DataNetwork from "@/components/DataNetwork";
+import { Analytics } from "@vercel/analytics/next";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const grotesk = Space_Grotesk({
@@ -76,6 +77,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <DataNetwork />
         <SmoothScroll>{children}</SmoothScroll>
         <Cursor />
+        <Analytics />
       </body>
     </html>
   );
