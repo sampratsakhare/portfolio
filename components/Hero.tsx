@@ -208,9 +208,9 @@ export default function Hero() {
               <img
                 ref={imgRef}
                 src={asset("/hero/samprat.webp")}
-                width={855}
-                height={779}
-                alt={`Illustrated portrait of ${site.name.split(" ")[0]} in sunglasses and a printed shirt`}
+                width={864}
+                height={799}
+                alt={`Illustrated portrait of ${site.name.split(" ")[0]} in sunglasses and a navy blazer`}
                 fetchPriority="high"
                 decoding="async"
                 className="hx-cut mx-auto block h-full w-auto max-w-none lg:h-auto lg:w-full"
